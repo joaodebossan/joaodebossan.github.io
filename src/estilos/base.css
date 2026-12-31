@@ -37,13 +37,13 @@ h2 { font-size: clamp(2.1rem, 1.3rem + 3.4vw, 4.25rem); line-height: 1.08; lette
 p { text-wrap: pretty; }
 
 a { color: inherit; }
-p a, .outros a, .topo nav a {
+p a, .outros a, .topo a {
   text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
   transition: background-size 0.6s var(--calma);
 }
-.topo nav a { background-size: 0 1px; }
-.topo nav a:hover, .topo nav a:focus-visible { background-size: 100% 1px; }
+.topo a { background-size: 0 1px; }
+.topo a:hover, .topo a:focus-visible { background-size: 100% 1px; }
 p a:hover, .outros a:hover { background-size: 0 1px; background-position: 100% 100%; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 2px; }
 
