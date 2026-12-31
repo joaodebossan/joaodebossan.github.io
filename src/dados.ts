@@ -36,7 +36,8 @@ export const textos = {
       'Trabalhei no setor logístico até migrar para a tecnologia. Desde 2025 atuo na área, com suporte helpdesk, desenvolvimento web full stack e desenvolvimento de automações.',
     sobre2: [
       'Hoje sou desenvolvedor full stack na ',
-      ', que cria sistemas para agências: aprovação de peças, auditoria de mídia e treinamento. Também estudo Engenharia de Software na Universidade de Vassouras.',
+      ', mantida pela ',
+      '. Lá criamos sistemas para agências: aprovação de peças, auditoria de mídia e treinamento. Também estudo Engenharia de Software na Universidade de Vassouras.',
     ],
     trabalhosTitulo: 'Alguns trabalhos',
     visitar: 'Visitar o site',
@@ -87,7 +88,8 @@ export const textos = {
       'I worked in logistics before moving into tech. Since 2025 I’ve been working in the field, with helpdesk support, full-stack web development and automation.',
     sobre2: [
       'Today I’m a full-stack developer at ',
-      ', which makes software for agencies: creative approval, media auditing and training. I’m also studying Software Engineering at Universidade de Vassouras.',
+      ', backed by ',
+      '. We make software for agencies: creative approval, media auditing and training. I’m also studying Software Engineering at Universidade de Vassouras.',
     ],
     trabalhosTitulo: 'Selected work',
     visitar: 'Visit the site',
