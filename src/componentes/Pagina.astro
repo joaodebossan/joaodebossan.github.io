@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import { contatos, textos, type Lingua } from '../dados';
+
+interface Props {
+  lingua: Lingua;
+}
+const { lingua } = Astro.props;
+const t = textos[lingua];
+const outra = textos[lingua === 'pt' ? 'en' : 'pt'];
+---
+
+<Base titulo={t.titulo} descricao={t.descricao} lingua={lingua}>
+  <a class="pular" href="#conteudo">{t.pular}</a>
+
+  <header class="topo">
+    <a class="marca" href="#inicio" aria-label={t.inicio}>João<span> Debossan</span></a>
+    <nav aria-label={t.secoes}>
+      <a href="#sobre">{t.menu.sobre}</a>
+      <a href="#trabalhos">{t.menu.trabalhos}</a>
+      <a href="#contato">{t.menu.contato}</a>
+      <a class="lingua" href={outra.caminho} lang={outra.lang} hreflang={outra.lang} aria-label={t.trocar.nome}>{t.trocar.sigla}</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="abertura" id="inicio">
+      <div class="retrato">
+        <img src="/imagens/joao.webp" width="460" height="460" alt={t.fotoAlt} fetchpriority="high" />
+      </div>
+      <div class="abertura-texto">
+        <h1><span>{t.ola[0]}</span> <span>{t.ola[1]}</span></h1>
+        <p>{t.resumo}</p>
+      </div>
+    </section>
+
+    <section class="sobre" id="sobre">
+      <h2 class="surge">{t.sobreTitulo}</h2>
+      <div class="sobre-texto">
+        <p class="surge">{t.sobre1}</p>
+        <p class="surge">
+          {t.sobre2[0]}<a href="https://aondigitalmkt.com/" target="_blank" rel="noopener">AON Digital</a>{t.sobre2[1]}
+        </p>
+      </div>
+    </section>
+
+    <section class="trabalhos" id="trabalhos" data-noite>
+      <h2 class="surge">{t.trabalhosTitulo}</h2>
+      <div class="palco">
+        <ul class="lista">
+          {
+            t.trabalhos.map((obra) => (
+              <li class="trabalho" data-trabalho={obra.id}>
+                <a href={obra.endereco} target="_blank" rel="noopener">
+                  <img
+                    class="foto-celular surge"
+                    src={`/imagens/${obra.id}-720.webp`}
+                    width="720"
+                    height="475"
+                    loading="lazy"
+                    alt={obra.alt}
+                  />
+                  <h3>{obra.nome}</h3>
+                  <p>{obra.texto}</p>
+                  <p class="feito">{obra.feito}</p>
+                  <span class="visitar">{t.visitar}<span class="so-leitor">{t.novaAba}</span></span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="janela" aria-hidden="true">
+          {
+            t.trabalhos.map((obra, i) => (
+              <img
+                class:list={['quadro', { visivel: i === 0 }]}
+                data-quadro={obra.id}
+                src={`/imagens/${obra.id}.webp`}
+                width="1280"
+                height="845"
+                loading="lazy"
+                alt=""
+              />
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="contato" id="contato" data-noite>
+      <h2 class="surge">{t.contatoTitulo}</h2>
+      <p class="surge"><a class="email" href={`mailto:${contatos.email}`}>{contatos.email}</a></p>
+      <ul class="surge outros">
+        <li><a href={`https://wa.me/${contatos.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href={contatos.linkedin} target="_blank" rel="noopener me">LinkedIn</a></li>
+        <li><a href={contatos.github} target="_blank" rel="noopener me">GitHub</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© {new Date().getFullYear()} João Debossan</p>
+  </footer>
+</Base>
+
+<script>
+  import '../movimento';
+</script>

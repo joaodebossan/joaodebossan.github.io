@@ -1,0 +1,56 @@
+---
+import '@fontsource/hedvig-letters-serif/latin-400.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import '../estilos/base.css';
+import { textos, type Lingua } from '../dados';
+
+import fonteTitulo from '@fontsource/hedvig-letters-serif/files/hedvig-letters-serif-latin-400-normal.woff2?url';
+import fonteTexto from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  lingua?: Lingua;
+  indexar?: boolean;
+}
+const { titulo, descricao, lingua = 'pt', indexar = true } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang={textos[lingua].lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    {indexar ? <link rel="canonical" href={url} /> : <meta name="robots" content="noindex" />}
+    {
+      indexar && (
+        <>
+          <link rel="alternate" hreflang="pt-BR" href={new URL('/', Astro.site)} />
+          <link rel="alternate" hreflang="en" href={new URL('/en/', Astro.site)} />
+          <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
+        </>
+      )
+    }
+    <meta name="theme-color" content="#d6d7c6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lingua === 'pt' ? 'pt_BR' : 'en_US'} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(lingua === 'pt' ? '/imagens/compartilhar.jpg' : '/imagens/compartilhar-en.jpg', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={fonteTitulo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fonteTexto} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/icone.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Só esconde o que vai surgir se o JavaScript estiver funcionando
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
