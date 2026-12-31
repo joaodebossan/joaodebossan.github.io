@@ -91,7 +91,7 @@ const outra = textos[lingua === 'pt' ? 'en' : 'pt'];
       <h2 class="surge">{t.contatoTitulo}</h2>
       <p class="surge"><a class="email" href={`mailto:${contatos.email}`}>{contatos.email}</a></p>
       <ul class="surge outros">
-        <li><a href={`https://wa.me/${contatos.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href={contatos.whatsapp} target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href={contatos.linkedin} target="_blank" rel="noopener me">LinkedIn</a></li>
         <li><a href={contatos.github} target="_blank" rel="noopener me">GitHub</a></li>
       </ul>

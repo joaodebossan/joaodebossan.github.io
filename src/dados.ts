@@ -6,7 +6,7 @@ export type Lingua = 'pt' | 'en';
 
 export const contatos = {
   email: 'joaobdebossan@gmail.com',
-  whatsapp: '5522999964431',
+  whatsapp: 'https://api.whatsapp.com/send?phone=5522999964431',
   linkedin: 'https://www.linkedin.com/in/joaodebossan/',
   github: 'https://github.com/joaodebossan',
 };
