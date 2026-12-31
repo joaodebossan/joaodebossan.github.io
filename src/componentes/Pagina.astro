@@ -46,45 +46,32 @@ const outra = textos[lingua === 'pt' ? 'en' : 'pt'];
 
     <section class="trabalhos" id="trabalhos" data-noite>
       <h2 class="surge">{t.trabalhosTitulo}</h2>
-      <div class="palco">
-        <ul class="lista">
-          {
-            t.trabalhos.map((obra) => (
-              <li class="trabalho" data-trabalho={obra.id}>
-                <a href={obra.endereco} target="_blank" rel="noopener">
-                  <img
-                    class="foto-celular surge"
-                    src={`/imagens/${obra.id}-720.webp`}
-                    width="720"
-                    height="475"
-                    loading="lazy"
-                    alt={obra.alt}
-                  />
+      <ul class="lista">
+        {
+          t.trabalhos.map((obra) => (
+            <li class="trabalho">
+              <a href={obra.endereco} target="_blank" rel="noopener">
+                <img
+                  src={`/imagens/${obra.id}.webp`}
+                  srcset={`/imagens/${obra.id}-720.webp 720w, /imagens/${obra.id}.webp 1280w`}
+                  sizes="(max-width: 820px) 100vw, 55vw"
+                  width="1280"
+                  height="845"
+                  loading="lazy"
+                  decoding="async"
+                  alt={obra.alt}
+                />
+                <div class="trabalho-texto">
                   <h3>{obra.nome}</h3>
                   <p>{obra.texto}</p>
                   <p class="feito">{obra.feito}</p>
                   <span class="visitar">{t.visitar}<span class="so-leitor">{t.novaAba}</span></span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-        <div class="janela" aria-hidden="true">
-          {
-            t.trabalhos.map((obra, i) => (
-              <img
-                class:list={['quadro', { visivel: i === 0 }]}
-                data-quadro={obra.id}
-                src={`/imagens/${obra.id}.webp`}
-                width="1280"
-                height="845"
-                loading="lazy"
-                alt=""
-              />
-            ))
-          }
-        </div>
-      </div>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
     <section class="contato" id="contato" data-noite>
